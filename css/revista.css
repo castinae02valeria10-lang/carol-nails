@@ -1,0 +1,54 @@
+/* Lookbook tipo revista (Mobile-First) */
+.revista { padding: 2.5rem 1rem; background: var(--perla); }
+.rev-portada { text-align: center; border-top: 4px double var(--tinta); border-bottom: 1px solid var(--tinta); padding: 1rem 0; margin-bottom: 1.5rem; }
+.rev-portada h2 { font-size: clamp(3.2rem, 15vw, 7.5rem); font-style: italic; letter-spacing: .02em; margin: 0; color: var(--esmalte); transition: color .3s ease; }
+.rev-edicion { margin: 0 auto; max-width: none; text-transform: uppercase; letter-spacing: .25em; font-size: .8rem; font-weight: 700; }
+.rev-intro { max-width: 60ch; margin: 0 auto 2.5rem; font-size: 1.1rem; }
+.rev-intro::first-letter { float: left; font: 700 4.4rem/.8 var(--fuente-titulo); padding: .08em .12em 0 0; color: var(--esmalte); }
+.rev-lista { display: grid; gap: 2.5rem; }
+.articulo-rev { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; }
+.articulo-rev p { margin: 0 0 .5rem; }
+.rev-foto { width: 100%; aspect-ratio: 4 / 5; background: radial-gradient(circle at 28% 22%, rgba(255,255,255,.5), transparent 42%), var(--c); overflow: hidden; margin-bottom: .6rem; }
+.rev-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.articulo-rev:hover .rev-foto img { transform: scale(1.04); }
+.rev-num { font-family: var(--fuente-titulo); font-style: italic; font-size: 1.4rem; color: var(--oro); }
+.rev-etiquetas { text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; font-weight: 700; }
+.articulo-rev h3 { font-size: 1.9rem; }
+
+@media (min-width: 768px) {
+  .revista { padding-left: 4vw; padding-right: 4vw; }
+  .rev-lista { grid-template-columns: repeat(12, 1fr); gap: 2.5rem 2rem; }
+  .articulo-rev { grid-column: span 4; }
+  .articulo-rev.destacado { grid-column: span 8; grid-row: span 2; }
+  .articulo-rev.destacado h3 { font-size: 2.6rem; }
+  .articulo-rev:nth-child(3n + 2) { margin-top: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .rev-foto img { transition: none !important; } }
+
+/* ---------- Galería completa con filtros ---------- */
+.galeria { margin-top: 3.5rem; border-top: 4px double var(--tinta); padding-top: 1.5rem; }
+.galeria h3 { font-size: 2rem; font-style: italic; }
+.muestras { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem; }
+.muestras[hidden] { display: none; }
+.muestra { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; background: var(--c); box-shadow: 0 0 0 1px var(--tinta); cursor: pointer; padding: 0; }
+.muestra[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--tinta); transform: scale(1.12); }
+.estilos-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
+.estilo-card { display: flex; flex-direction: column; gap: .5rem; }
+.estilo-card h4 { font: 700 1.05rem var(--fuente-titulo); margin: 0; }
+.estilo-card .btn { padding: .5rem .8rem; font-size: .85rem; margin-top: auto; }
+.estilo-foto { display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; cursor: zoom-in; background: var(--nude); overflow: hidden; border-radius: 10px; }
+.estilo-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.estilo-foto:hover img { transform: scale(1.05); }
+.galeria-pie { text-align: center; margin-top: 1.5rem; max-width: none; }
+.galeria-pie[hidden], #galeria-mas[hidden] { display: none; }
+
+/* ---------- Foto en grande ---------- */
+.lightbox { border: 0; border-radius: var(--radio); padding: 1rem; max-width: min(92vw, 560px); background: var(--perla); }
+.lightbox::backdrop { background: rgba(27, 20, 22, .8); }
+.lightbox figure { margin: 0; }
+.lightbox img { width: 100%; max-height: 70vh; object-fit: contain; border-radius: 10px; }
+.lightbox figcaption { font: 700 1.3rem var(--fuente-titulo); margin: .6rem 0; }
+.lb-botones { display: flex; gap: .8rem; flex-wrap: wrap; }
+@media (min-width: 768px) { .estilos-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+
+.estilo-precio, .articulo-rev .estilo-precio { margin: 0; font-weight: 700; color: var(--esmalte, var(--tinta)); }

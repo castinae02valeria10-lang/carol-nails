@@ -1,0 +1,4 @@
+api/config.local.php
+api/pagos.php
+uploads/*
+!uploads/.htaccess
