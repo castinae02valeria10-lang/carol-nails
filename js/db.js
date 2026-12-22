@@ -6,7 +6,7 @@
    app.js y admin.js no saben cuál se usa.
    ============================================================ */
 const DB = (() => {
-  const RUTA = "api/";
+  const RUTA = "http://localhost:3000/api/";
   const CLAVE = "carolnails_reservas";
   let modo = "api";
 
@@ -44,7 +44,7 @@ const DB = (() => {
 
   return {
     sincronizarServicios() {
-      return api("servicios.php").then((s) => {
+      return api("servicios").then((s) => {
         if (Array.isArray(s) && s.length) SERVICIOS.splice(0, SERVICIOS.length, ...s);
       }).catch(() => { modo = "local"; });
     },
@@ -52,7 +52,7 @@ const DB = (() => {
       let body = JSON.stringify(d);
       if (archivos.length) { body = new FormData(); body.append("datos", JSON.stringify(d)); archivos.forEach((a, i) => body.append("imagenes[]", a, "ref" + (i + 1) + ".jpg")); }
       return conFallback(
-        () => api("reservas.php", { method: "POST", body }),
+        () => api("reservas", { method: "POST", body }),
         () => {
           if (leer().some((x) => x.fecha === d.fecha && x.hora === d.hora && x.estado !== "cancelada")) {
             const e = new Error("HTTP 409"); e.status = 409; e.mensaje = "Esa hora ya fue reservada por otra clienta. Elige otra hora u otro día."; throw e;
@@ -64,7 +64,7 @@ const DB = (() => {
     // Horas del día y cuáles están ocupadas
     disponibilidad(fecha) {
       return conFallback(
-        () => api("disponibilidad.php?fecha=" + fecha),
+        () => api("disponibilidad?fecha=" + fecha),
         () => {
           const ocup = leer().filter((r) => r.fecha === fecha && r.estado !== "cancelada").map((r) => r.hora);
           return { horas: NEGOCIO.horas.map((h) => ({ hora: h, ocupada: ocup.includes(h) })) };
@@ -78,31 +78,31 @@ const DB = (() => {
       fd.append("token", reserva.token || "");
       fd.append("comprobante", archivo, "comprobante");
       return conFallback(
-        () => api("comprobante.php", { method: "POST", body: fd }),
+        () => api("comprobante", { method: "POST", body: fd }),
         () => { const l = leer(); const r = l.find((x) => x.id === reserva.id); if (r) r.abono_estado = "por_verificar"; escribir(l); return { ok: true, local: true }; }
       );
     },
     listarReservas() {
       return conFallback(
-        () => api("reservas.php", {}, true),
+        () => api("reservas", {}, true),
         () => leer().sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora))
       );
     },
     cambiarEstado(id, estado) {
       return conFallback(
-        () => api("reservas.php?id=" + id, { method: "PATCH", body: JSON.stringify({ estado }) }, true),
+        () => api("reservas?id=" + id, { method: "PATCH", body: JSON.stringify({ estado }) }, true),
         () => { const l = leer(); const r = l.find((x) => x.id === id); if (r) r.estado = estado; escribir(l); return r; }
       );
     },
     cambiarAbono(id, abono_estado) {
       return conFallback(
-        () => api("reservas.php?id=" + id, { method: "PATCH", body: JSON.stringify({ abono_estado }) }, true),
+        () => api("reservas?id=" + id, { method: "PATCH", body: JSON.stringify({ abono_estado }) }, true),
         () => { const l = leer(); const r = l.find((x) => x.id === id); if (r) r.abono_estado = abono_estado; escribir(l); return r; }
       );
     },
     eliminarReserva(id) {
       return conFallback(
-        () => api("reservas.php?id=" + id, { method: "DELETE" }, true),
+        () => api("reservas?id=" + id, { method: "DELETE" }, true),
         () => { escribir(leer().filter((x) => x.id !== id)); return true; }
       );
     }

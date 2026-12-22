@@ -2,3 +2,7 @@ api/config.local.php
 api/pagos.php
 uploads/*
 !uploads/.htaccess
+backend/pagos.json
+backend/node_modules/
+backend/.env
+backend/pagos.json
