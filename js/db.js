@@ -6,7 +6,9 @@
    app.js y admin.js no saben cuál se usa.
    ============================================================ */
 const DB = (() => {
-  const RUTA = "http://localhost:3000/api/";
+  const RUTA = location.hostname === "localhost"
+  ? "http://localhost:3000/api/"
+  : "https://TU-APP.onrender.com/api/";
   const CLAVE = "carolnails_reservas";
   let modo = "api";
 

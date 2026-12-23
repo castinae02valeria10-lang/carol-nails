@@ -17,13 +17,17 @@ app.use(cors());
 app.use(express.json());
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } });
 
-const pool = new Pool({
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  database: process.env.DB_NAME,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASS,
-});
+const pool = new Pool(
+  process.env.DATABASE_URL
+    ? { connectionString: process.env.DATABASE_URL } // en la nube
+    : {
+        host: process.env.DB_HOST,
+        port: process.env.DB_PORT,
+        database: process.env.DB_NAME,
+        user: process.env.DB_USER,
+        password: process.env.DB_PASS,
+      }
+);
 
 // ---------- Ayudas ----------
 class Http extends Error {
@@ -48,7 +52,10 @@ function exigirAdmin(req, res, next) {
 }
 
 function datosPago() {
-  try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'pagos.json'), 'utf8')); } catch { return null; }
+  try {
+    if (process.env.PAGOS_JSON) return JSON.parse(process.env.PAGOS_JSON);
+    return JSON.parse(fs.readFileSync(path.join(__dirname, 'pagos.json'), 'utf8'));
+  } catch { return null; }
 }
 
 // ---------- Rutas públicas ----------
