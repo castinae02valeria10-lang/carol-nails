@@ -8,9 +8,7 @@
 const DB = (() => {
   const RUTA = location.hostname === "localhost"
   ? "http://localhost:3000/api/"
-  : "https://TU-APP.onrender.com/api/";
-  const CLAVE = "carolnails_reservas";
-  let modo = "api";
+  : "https://carol-nails.onrender.com/api/";
 
   const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || []; } catch (e) { return []; } };
   const escribir = (l) => localStorage.setItem(CLAVE, JSON.stringify(l));
