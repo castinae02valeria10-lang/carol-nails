@@ -243,3 +243,12 @@ td { white-space: pre-line; }
 
 .sugerencia { background: #fff; border: 2px dashed var(--oro); border-radius: var(--radio); padding: .8rem 1rem; margin: .8rem 0; }
 .sugerencia p { margin: 0 0 .5rem; font-weight: 600; }
+
+/* ---------- Ajustes para celular ---------- */
+.fila > * { min-width: 0; }
+.formulario input[type="date"] { width: 100%; min-width: 0; min-height: 3rem; -webkit-appearance: none; appearance: none; }
+@media (max-width: 520px) {
+  .fila { grid-template-columns: 1fr; }          /* Fecha y Hora, una debajo de la otra */
+  .paleta { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
+  .paleta > * { width: 100%; min-width: 0; height: auto; aspect-ratio: 3 / 4; }
+}

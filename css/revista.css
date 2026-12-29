@@ -52,3 +52,35 @@
 @media (min-width: 768px) { .estilos-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
 
 .estilo-precio, .articulo-rev .estilo-precio { margin: 0; font-weight: 700; color: var(--esmalte, var(--tinta)); }
+
+/* ---------- Vista compacta para celular ---------- */
+@media (max-width: 600px) {
+  /* Lookbook y fotos de Carol: se deslizan de lado, ya no se apilan */
+  .rev-lista, .carol-fotos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .9rem; padding-bottom: .8rem; }
+  .rev-lista > .articulo-rev, .carol-fotos > .carol-foto { flex: 0 0 78%; scroll-snap-align: start; }
+  .rev-intro { margin-bottom: 1.2rem; }
+  .rev-intro::after { content: " Desliza las fotos hacia el lado →"; font-weight: 700; }
+  .articulo-rev h3 { font-size: 1.35rem; }
+  .articulo-rev .btn { margin-top: auto; }
+
+  /* Catálogo: foto pequeña al lado del texto */
+  .catalogo .tarjeta { display: grid; grid-template-columns: 6.5rem 1fr; }
+  .catalogo .tarjeta-foto { height: 100%; min-height: 9rem; position: relative; }
+  .catalogo .tarjeta-foto img { position: absolute; inset: 0; }
+  .catalogo .tarjeta-cuerpo { padding: .8rem; min-width: 0; }
+  .catalogo .tarjeta-cuerpo h3 { font-size: 1.2rem; }
+  .catalogo .tarjeta-cuerpo p { font-size: .85rem; margin: 0 0 .5rem; }
+  .catalogo .tarjeta-cuerpo .btn { padding: .5rem .6rem; font-size: .85rem; }
+
+  /* Filtros en una sola fila deslizable */
+  .filtros { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; }
+  .filtros > * { flex: 0 0 auto; }
+
+  /* Galería: dos columnas más juntas */
+  .estilos-grid { grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .estilo-foto { aspect-ratio: 1; }
+  .estilo-card h4 { font-size: .95rem; }
+}
+
+/* Precios más legibles sobre fondo claro */
+.estilo-precio, .articulo-rev .estilo-precio { color: var(--oro); }
