@@ -53,7 +53,7 @@ function leerEstilo(archivo) {
 
 async function listarArchivosEstilo() {
   try {
-    const r = await fetch("api/estilos.php");
+    const r = await fetch("js/estilos.json");
     if (!r.ok) throw new Error("sin php");
     const l = await r.json();
     if (Array.isArray(l) && l.length) return l;
