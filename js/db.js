@@ -10,6 +10,11 @@ const DB = (() => {
   ? "http://localhost:3000/api/"
   : "https://carol-nails.onrender.com/api/";
 
+  const CLAVE = "carol_nails_reservas";
+  // Solo la demo de GitHub Pages guarda en el navegador; publicada, siempre usa el servidor
+  const DEMO = location.hostname.endsWith("github.io");
+  let modo = "api";
+
   const leer = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || []; } catch (e) { return []; } };
   const escribir = (l) => localStorage.setItem(CLAVE, JSON.stringify(l));
   const sinServidor = (e) => e instanceof TypeError || /HTTP (404|405|501)/.test(e.message);
@@ -36,6 +41,7 @@ const DB = (() => {
 
   // Intenta la API; si no hay servidor cambia a modo local
   async function conFallback(viaApi, viaLocal) {
+    if (!DEMO) return viaApi();
     if (modo === "api") {
       try { return await viaApi(); } catch (e) { if (!sinServidor(e)) throw e; modo = "local"; }
     }
